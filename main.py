@@ -19,6 +19,7 @@ from sqlalchemy.exc import IntegrityError
 from bd.database import Session, engine, Base
 from models.movie import Movie as ModelMovie
 from user_jwt import createToken, validateToken
+from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv(FilePath(__file__).with_name(".env"))
 
@@ -27,6 +28,12 @@ app = FastAPI(title="Aprendiendo FastAPI",
               description="Una API en los primeros pasos", version="0.0.1")
 Base.metadata.create_all(bind=engine)
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5500"],
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"],
+)
 
 class User(BaseModel):
     email: str
