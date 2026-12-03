@@ -1,4 +1,6 @@
-const API = "https://fastapi-peliculas-ljw9.onrender.com";
+const API = window.location.hostname.endsWith(".vercel.app")
+  ? "/api"
+  : "https://fastapi-peliculas-ljw9.onrender.com";
 
 const loginPanel = document.querySelector("#login-panel");
 const loginForm = document.querySelector("#login-form");

@@ -4,10 +4,8 @@ Ejecutar: python -m uvicorn main:app --reload --port 4000
 Documentación: http://127.0.0.1:4000/docs
 """
 import os
-from pathlib import Path as FilePath
 from typing import Optional
 
-from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Path, Query, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -20,9 +18,6 @@ from bd.database import Session, engine, Base
 from models.movie import Movie as ModelMovie
 from user_jwt import createToken, validateToken
 from fastapi.middleware.cors import CORSMiddleware
-
-load_dotenv(FilePath(__file__).with_name(".env"))
-
 
 app = FastAPI(title="Aprendiendo FastAPI",
               description="Una API en los primeros pasos", version="0.0.1")
